@@ -12,9 +12,9 @@ def get_user():
     user_id = request.args.get("id", "1")
     db = sqlite3.connect(":memory:")
     # SQL injection pattern: string interpolation into SQL.
-    query = f"SELECT username FROM users WHERE id = {user_id}"
+    query = "SELECT username FROM users WHERE id = ?"
     try:
-        return str(db.execute(query).fetchall())
+        return str(db.execute(query, (user_id,)).fetchall())
     except sqlite3.Error as exc:
         return str(exc)
 
