@@ -1,6 +1,6 @@
 from flask import Flask, request
 import os
-import pickle
+import json
 import sqlite3
 
 app = Flask(__name__)
@@ -12,9 +12,9 @@ def get_user():
     user_id = request.args.get("id", "1")
     db = sqlite3.connect(":memory:")
     # SQL injection pattern: string interpolation into SQL.
-    query = f"SELECT username FROM users WHERE id = {user_id}"
+    query = "SELECT username FROM users WHERE id = ?"
     try:
-        return str(db.execute(query).fetchall())
+        return str(db.execute(query, (user_id,)).fetchall())
     except sqlite3.Error as exc:
         return str(exc)
 
@@ -28,7 +28,7 @@ def ping():
 def import_data():
     # Unsafe deserialization of attacker-controlled bytes.
     payload = request.get_data()
-    obj = pickle.loads(payload)
+    obj = json.loads(payload)
     return {"type": str(type(obj))}
 
 @app.get("/download")
