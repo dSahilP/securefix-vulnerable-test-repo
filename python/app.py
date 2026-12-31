@@ -1,6 +1,6 @@
 from flask import Flask, request
 import os
-import pickle
+import json
 import sqlite3
 
 app = Flask(__name__)
@@ -28,7 +28,7 @@ def ping():
 def import_data():
     # Unsafe deserialization of attacker-controlled bytes.
     payload = request.get_data()
-    obj = pickle.loads(payload)
+    obj = json.loads(payload)
     return {"type": str(type(obj))}
 
 @app.get("/download")
