@@ -11,8 +11,7 @@ export default function App() {
   }, [userComment]);
 
   const profileHtml = buildProfileHtml(userComment);
-  const nextParam = new URLSearchParams(window.location.search).get("next");
-  const destination = isAllowedUrl(nextParam) ? nextParam : "https://example.com";
+  const destination = new URLSearchParams(window.location.search).get("next") || "https://example.com";
 
   return (
     <main>
