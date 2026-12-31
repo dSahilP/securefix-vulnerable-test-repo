@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import DOMPurify from "dompurify";
 import { buildProfileHtml, isAllowedUrl } from "./utils";
 
 export default function App() {
@@ -11,8 +10,7 @@ export default function App() {
     if (target) target.innerHTML = userComment;
   }, [userComment]);
 
-  const sanitizedComment = DOMPurify.sanitize(userComment);
-  const profileHtml = buildProfileHtml(sanitizedComment);
+  const profileHtml = buildProfileHtml(userComment);
   const destination = new URLSearchParams(window.location.search).get("next") || "https://example.com";
 
   return (
