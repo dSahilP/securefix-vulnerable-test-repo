@@ -34,8 +34,12 @@ def import_data():
 @app.get("/download")
 def download():
     filename = request.args.get("file", "")
-    # Path traversal pattern.
-    with open("uploads/" + filename, "rb") as handle:
+    # Resolve the path to prevent path traversal.
+    base_path = os.path.abspath("uploads")
+    file_path = os.path.abspath(os.path.join(base_path, filename))
+    if not file_path.startswith(base_path):
+        return "Invalid file path", 400
+    with open(file_path, "rb") as handle:
         return handle.read()
 
 if __name__ == "__main__":
